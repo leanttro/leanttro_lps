@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff8e8">
-<meta name="description" content="1ª Feira de Rua Engrena Meu Bairro — sábado, 05 de dezembro de 2026, das 11h às 21h, na Rua Tapés, Jardim Aeroporto, São Paulo.">
+<meta name="description" content="1ª Feira de Rua Engrena Meu Bairro — sábado, 12 de dezembro de 2026, das 11h às 21h, na Rua Tapés, Jardim Aeroporto, São Paulo.">
 <title>1ª Feira de Rua | Engrena Meu Bairro</title>
 <link rel="canonical" href="{% endraw %}{{ canonical_url() }}{% raw %}">
 <link rel="icon" href="https://directus.leanttro.com/assets/8b4ac80a-f97f-4edf-b37d-01bc5f187ba3?quality=80&format=webp">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Engrena Meu Bairro"><meta property="og:url" content="{% endraw %}{{ canonical_url() }}{% raw %}">
 <meta property="og:title" content="1ª Feira de Rua | Engrena Meu Bairro">
-<meta property="og:description" content="Sábado, 05 de dezembro de 2026, das 11h às 21h, na Rua Tapés, Jardim Aeroporto, São Paulo.">
+<meta property="og:description" content="Sábado, 12 de dezembro de 2026, das 11h às 21h, na Rua Tapés, Jardim Aeroporto, São Paulo.">
 <meta property="og:image" content="{% endraw %}{{ img_abs('og', w=1200) if tem_img('og') else img_abs('fundo', w=1200) }}{% raw %}">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -44,6 +44,11 @@ img{max-width:100%;display:block}
 .navlinks a{padding:12px 0;border-bottom:3px solid transparent}
 .navlinks a:hover{color:var(--green);border-color:var(--orange)}
 .nav-cta{background:var(--green);color:white;font-size:15px;padding:14px 22px;border-radius:30px;font-weight:950;white-space:nowrap}
+.aviso-data{position:relative;z-index:60;background:var(--orange);color:#fff;text-align:center;padding:12px 16px;font-size:15px;line-height:1.4;font-weight:700}
+.aviso-data strong{font-weight:1000}
+.aviso-box{display:flex;gap:12px;align-items:flex-start;background:#fff3d6;border:2px solid var(--orange);border-radius:16px;padding:14px 18px;margin:0 0 22px;color:var(--navy);font-size:15px;line-height:1.5;max-width:560px}
+.aviso-box .aviso-ico{font-size:24px;line-height:1}
+.aviso-box b{color:var(--orange)}
 .menu-toggle{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;
   background-image:linear-gradient(90deg,rgba(255,248,232,.96) 0%,rgba(255,248,232,.91) 42%,rgba(255,248,232,.38) 100%),
@@ -335,6 +340,8 @@ footer{background:#fff8e8;padding:32px 0 20px}
  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
 </svg>
 
+<div class="aviso-data" role="alert">⚠️ <strong>ATENÇÃO:</strong> a Feira de Rua foi remarcada para <strong>sábado, 12 de dezembro</strong> devido à previsão de forte chuva.</div>
+
 <header class="top">
  <div class="wrap nav">
   <a class="brand" href="#inicio" aria-label="Engrena Meu Bairro - início">
@@ -355,8 +362,9 @@ footer{background:#fff8e8;padding:32px 0 20px}
    <div class="eyebrow"><b>1ª</b>Feira de Rua</div>
    <h1>Vem aí a <span>Feira de Rua!</span></h1>
    <p class="hero-sub">Comércio local, cultura, esporte, gastronomia e muito mais!</p>
+   <div class="aviso-box" role="note"><span class="aviso-ico">🌧️</span><div><b>Data alterada!</b> A 1ª Feira de Rua, antes marcada para 05/12, foi transferida para <b>sábado, 12 de dezembro</b> em razão da previsão de forte chuva e de temporais, para garantir a segurança e o conforto de expositores, artistas e visitantes. Mesmo horário e mesmo local. Contamos com você!</div></div>
    <div class="ticket">
-    <div class="tk-date"><small>SÁBADO</small><strong>05</strong><em>DEZ · 2026</em></div>
+    <div class="tk-date"><small>SÁBADO</small><strong>12</strong><em>DEZ · 2026</em></div>
     <div class="tk-info">
      <div class="tk-row"><i class="tk-ico clock"><svg class="ico"><use href="#i-clock"/></svg></i><div><strong>Das 11h às 21h</strong></div></div>
      <div class="tk-row"><i class="tk-ico pin"><svg class="ico"><use href="#i-pin"/></svg></i><div><strong>Rua Tapés — Jardim Aeroporto</strong><span>Entre as ruas Carlos Pinto Alves e Heloísa Carneiro<br>São Paulo — SP</span></div></div>
@@ -547,7 +555,7 @@ footer{background:#fff8e8;padding:32px 0 20px}
    <div class="partner"><img src="https://res.cloudinary.com/dhu1cqvrb/image/upload/v1782417827/OFICINA_EMPREENDER_SP_1000_x_1000_px_1_g2ejcc.png" alt="Oficina do Empreendedor SP" loading="lazy"></div>
    <div class="partner"><img src="https://res.cloudinary.com/dhu1cqvrb/image/upload/v1779207400/leanttro_bohuce.png" alt="Leanttro Tecnologia" loading="lazy"></div>
   </div>
-  <p class="copyright">1ª Feira de Rua Engrena Meu Bairro · Sábado, 05 de dezembro de 2026 · Das 11h às 21h · Rua Tapés, Jardim Aeroporto — São Paulo/SP</p>
+  <p class="copyright">1ª Feira de Rua Engrena Meu Bairro · Sábado, 12 de dezembro de 2026 · Das 11h às 21h · Rua Tapés, Jardim Aeroporto — São Paulo/SP</p>
  </div>
 </footer>
 </body>
