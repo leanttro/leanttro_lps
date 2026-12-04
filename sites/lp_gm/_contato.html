@@ -1,0 +1,27 @@
+{% from "sites/lp_gm/_icones.html" import ic %}{% set _w = tenant.whatsapp %}
+<section class="final-cta" id="contato">
+  {% if tem_img('contato') %}<img class="sec-bg" src="{{ img_url('contato', 1600) }}" srcset="{{ img_srcset('contato') }}" sizes="100vw" alt="" loading="lazy" decoding="async">{% endif %}
+  <div class="wrap">
+    <div class="final-grid">
+      <div>
+        <h2>Sua visão merece <em>esse cuidado.</em></h2>
+        <p>Fale com a GM Óculos e conheça nossas opções.</p>
+        <a class="btn-hero" href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener">{{ ic('wa','wa') }}Falar com um especialista</a>
+      </div>
+      <div class="vline"></div>
+      <div class="contact-lines">
+        <a href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener">{{ ic('wa') }}{% if _w|length >= 12 %}({{ _w[2:4] }}) {{ _w[4:-4] }}-{{ _w[-4:] }}{% else %}Fale conosco{% endif %}</a>
+        <a href="https://instagram.com/gm_oculos" target="_blank" rel="noopener">{{ ic('ig') }}@gm_oculos</a>
+      </div>
+    </div>
+    <form class="lead-form" id="leadForm" data-lead action="/lead" method="post" novalidate>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="mensagem" value="{{ msg_sel|default('') }}">
+      <p class="lf-title">Prefere que a gente te chame?<small>Deixe seu nome e WhatsApp.</small></p>
+      <input type="text" name="nome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome" required>
+      <input type="tel" name="telefone" placeholder="WhatsApp com DDD" autocomplete="tel" inputmode="tel" aria-label="Seu WhatsApp" required>
+      <button class="btn-hero" type="submit">Quero ser atendido</button>
+      <p class="lf-msg" id="lfMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

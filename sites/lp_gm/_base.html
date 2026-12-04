@@ -1,0 +1,35 @@
+{% from "sites/lp_gm/_icones.html" import ic %}<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080706">
+<title>{% block titulo %}{{ meta_title|default('GM Óculos | Enxergue melhor') }}{% endblock %}</title>
+<meta name="description" content="{% block descricao %}{{ meta_description|default('Lentes e óculos com qualidade, tecnologia e procedência garantida. Fale com a GM Óculos e conheça nossas opções.') }}{% endblock %}">
+<link rel="canonical" href="{{ canonical_url() }}"><link rel="icon" href="/favicon.ico">
+<meta property="og:site_name" content="{{ tenant.nome }}"><meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.titulo()|trim }}"><meta property="og:description" content="{{ self.descricao()|trim }}"><meta property="og:url" content="{{ canonical_url() }}">
+{% set _og = meta_og_image|default('') or (img_abs('og') if tem_img('og') else (img_abs('logo') if tem_img('logo') else '')) %}{% if _og %}<meta property="og:image" content="{{ _og }}"><meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={% block fontes %}Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500{% endblock %}&display=swap">
+<link rel="stylesheet" href="{{ site_static('gm.css') }}">
+{% block head_extra %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}" data-wa="{{ tenant.whatsapp }}" data-contexto="{% block contexto %}{% endblock %}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".5" stop-color="#d9a64e"/><stop offset="1" stop-color="#b88130"/></linearGradient></defs></svg>
+{% block intro %}{% endblock %}
+{% block cabecalho %}{% endblock %}
+<main>
+{% block conteudo %}{% endblock %}
+{% include "sites/lp_gm/_contato.html" %}
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> GM Óculos. Todos os direitos reservados.</span>
+    <div class="footer-credit">
+      <span class="by">Desenvolvido por <a href="https://www.leanttro.com" target="_blank" rel="noopener" aria-label="Leanttro"><img src="https://res.cloudinary.com/dhu1cqvrb/image/upload/f_auto,q_auto,h_80/v1779207400/leanttro_bohuce.png" alt="Leanttro" height="24" loading="lazy"></a></span>
+      <a class="lnk" href="https://wa.me/5511913324827" target="_blank" rel="noopener">{{ ic('wa') }}(11) 91332-4827</a>
+      <a class="lnk" href="https://www.leanttro.com" target="_blank" rel="noopener">{{ ic('globe') }}www.leanttro.com</a>
+      <a class="lnk" href="https://instagram.com/leanttro" target="_blank" rel="noopener">{{ ic('ig') }}@leanttro</a>
+    </div>
+  </div>
+</footer>
+<a class="whatsapp-float" href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp">{{ ic('wa') }}</a>
+<script src="{{ site_static('gm.js') }}" defer></script>
+</body></html>

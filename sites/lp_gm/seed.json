@@ -1,0 +1,20 @@
+{
+ "produtos": [
+  {
+   "slug": "oculos-gm-premium",
+   "nome": "Óculos GM Premium",
+   "tipo": "Estilo e Proteção",
+   "resumo": "Design moderno, conforto e proteção em um só produto.",
+   "preco": "149,90",
+   "preco_antigo": "249,90",
+   "specs": [
+    "Proteção UV400",
+    "Lentes escuras de alta qualidade",
+    "Armação leve e resistente"
+   ],
+   "descricao": "O Óculos GM Premium une design moderno e proteção para o dia a dia.\\n\\nAcabamento cuidadoso, conforto o dia todo e a assinatura GM na haste.",
+   "destaque": true,
+   "ordem": 0
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{% from "sites/lp_gm/_icones.html" import ic %}{% set home = url_for('site.index') %}
+<header class="site-header">
+  <a class="brand" href="{{ home }}" aria-label="GM Óculos - início">{% if tem_img('logo') %}<img src="{{ img_url('logo', 360) }}" alt="GM Óculos" decoding="async">{% else %}<span class="brand-txt">GM<small>ÓCULOS</small></span>{% endif %}</a>
+  <nav class="navlinks" id="navlinks" aria-label="Navegação principal">
+    <a href="{{ home }}#qualidade">Qualidade</a><a href="{{ home }}#produtos">Produtos</a><a href="{{ home }}#diferenciais">Diferenciais</a><a href="{{ home }}#cuidados">Cuidados</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn-fale" href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener">{{ ic('wa') }}Fale Conosco</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>

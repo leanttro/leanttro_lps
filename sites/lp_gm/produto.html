@@ -1,0 +1,43 @@
+{% extends "sites/lp_gm/_base.html" %}
+{% block titulo %}{{ produto.nome }} | GM Óculos{% endblock %}
+{% block descricao %}{{ produto.resumo or '' }}{% endblock %}
+{% block contexto %}{{ produto.nome }}{% endblock %}
+{% block bodyclass %}pg-produto{% endblock %}
+{% set msg_sel = 'Tenho interesse em: ' ~ produto.nome ~ '.' %}
+{% block head_extra %}{% set _f = fotos_item(produto, 1200) %}{% if _f %}<meta property="og:image" content="{{ _f[0].url if _f[0].url.startswith('http') else base_url() ~ _f[0].url }}">{% endif %}{% endblock %}
+{% block cabecalho %}{% include "sites/lp_gm/_header.html" %}{% endblock %}
+{% block conteudo %}{% from "sites/lp_gm/_icones.html" import ic %}
+{% set p = produto %}{% set fotos = fotos_item(p, 1200, 400) %}
+{% set wamsg = 'Olá! Tenho interesse no ' ~ p.nome ~ '. Pode me passar mais informações?' %}
+<section class="p-hero">
+ <div class="wrap p-grid">
+  <div>
+   <div class="p-main" id="g-main">{% if fotos %}<img src="{{ fotos[0].url }}" alt="{{ p.nome }}" fetchpriority="high" decoding="async" onerror="this.remove()">{% endif %}</div>
+   {% if fotos|length > 1 %}<div class="p-thumbs" id="g-thumbs" role="group" aria-label="Fotos do produto">{% for f in fotos %}<button type="button" class="p-th" data-src="{{ f.url }}" aria-label="Ver foto {{ loop.index }}" aria-current="{{ 'true' if loop.first else 'false' }}"><img src="{{ f.thumb }}" alt="" loading="lazy" onerror="this.remove()"></button>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="p-copy">
+   <span class="tag">{{ ic('gem') }}{{ p.tipo or 'Estilo e Proteção' }}</span>
+   <h1>{{ p.nome }}</h1>
+   {% if p.resumo %}<p class="p-sub">{{ p.resumo }}</p>{% endif %}
+   {% if p.preco %}<div class="prices"><span class="cur">R$</span><span class="now">{{ p.preco }}</span>{% if p.preco_antigo %}<span class="old">R$ {{ p.preco_antigo }}</span>{% endif %}</div>{% endif %}
+   <a class="btn-hero" data-wa-msg="{{ wamsg }}" href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener">{{ ic('wa','wa') }}Fale pelo WhatsApp{{ ic('arrow','arrow') }}</a>
+  </div>
+ </div>
+</section>
+<section class="p-ben" aria-label="Diferenciais">
+ <div>{{ ic('shield') }}<span>Proteção<br>UV400</span></div>
+ <div>{{ ic('feather') }}<span>Leve e<br>Confortável</span></div>
+ <div>{{ ic('gem') }}<span>Material<br>Premium</span></div>
+ <div>{{ ic('award') }}<span>Qualidade<br>Garantida</span></div>
+</section>
+{% if p.descricao or p.specs %}<section class="p-desc"><div class="wrap">
+ <h2>Sobre este produto</h2>
+ {% for t in (p.descricao or '').split('\n\n') if t.strip() %}<p>{{ t }}</p>{% endfor %}
+ {% if p.specs %}<ul>{% for s in p.specs %}<li>{{ ic('check') }}{{ s }}</li>{% endfor %}</ul>{% endif %}
+</div></section>{% endif %}
+<section class="p-band">
+ {{ ic('headset','hs') }}<div class="sep"></div>
+ <div class="ct"><h2>Ainda tem dúvidas?</h2><p>Fale com um especialista e descubra o modelo ideal para você.</p></div>
+ <a class="btn-hero" data-wa-msg="{{ wamsg }}" href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener">{{ ic('wa','wa') }}Fale pelo WhatsApp{{ ic('arrow','arrow') }}</a>
+</section>
+{% endblock %}
