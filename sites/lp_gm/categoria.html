@@ -1,0 +1,18 @@
+{% extends "sites/lp_gm/_base.html" %}
+{% block titulo %}{{ categoria.nome }} | GM Óculos{% endblock %}
+{% block contexto %}Categoria {{ categoria.nome }}{% endblock %}
+{% block bodyclass %}pg-produto{% endblock %}
+{% block cabecalho %}{% include "sites/lp_gm/_header.html" %}{% endblock %}
+{% block conteudo %}{% from "sites/lp_gm/_icones.html" import ic %}
+<section class="products section-light"><div class="wrap">
+ <h2 style="color:#17120b;font-weight:700;margin:0 0 20px">{{ categoria.nome }}</h2>
+ <div class="product-grid">
+ {% for p in produtos %}{% set fu = foto_url(p, 650) %}
+  <a class="product-card" href="{{ url_for('site.produto', slug=p.slug) }}">
+   <div class="product-img">{% if fu %}<img src="{{ fu }}" alt="{{ p.nome }}" loading="lazy">{% endif %}</div>
+   <div class="product-info"><div><h3>{{ p.nome }}</h3><p>{{ p.resumo or '' }}</p></div><span class="circle-arrow">{{ ic('arrow') }}</span></div>
+  </a>
+ {% endfor %}
+ </div>
+</div></section>
+{% endblock %}
