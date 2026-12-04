@@ -64,8 +64,41 @@
    {% for p in produtos_destaque|default([]) %}{% set fu = foto_url(p, 650) %}
    <a class="product-card" href="{{ url_for('site.produto', slug=p.slug) }}">
     <div class="product-img">{% if fu %}<img src="{{ fu }}" alt="{{ p.nome }}" loading="lazy" decoding="async" onerror="this.remove()">{% endif %}</div>
-    <div class="product-info"><div><h3>{{ p.nome }}</h3><p>{{ (p.resumo or '')|truncate(48, True, '…') }}</p>{% if p.preco %}<b class="pr">R$ {{ p.preco }}</b>{% endif %}</div><span class="circle-arrow">{{ ic('arrow') }}</span></div>
-   </a>{% endfor %}
+    <div class="product-info"><div><h3>{{ p.nome }}</h3><p>{{ (p.resumo or '')|truncate(48, True, '…') }}</p></div><span class="circle-arrow">{{ ic('arrow') }}</span></div>
+   </a>{% else %}
+<a class="product-card" href="#" data-wa-msg="Olá! Quero conhecer os modelos da GM Óculos." target="_blank" rel="noopener">
+    <div class="product-img" role="img" aria-label="Armação Clássica"><svg viewBox="0 0 300 160" aria-hidden="true"><defs><linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#e9e2d6" stop-opacity=".35"/><stop offset="1" stop-color="#cfc3b0" stop-opacity=".5"/></linearGradient></defs><ellipse cx="150" cy="138" rx="95" ry="7" fill="#6b4f2a" opacity=".22"/>
+<path d="M44 58 L22 52 M256 58 L278 52" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+<rect x="40" y="48" width="104" height="74" rx="17" fill="url(#cl)" stroke="#0e0e0e" stroke-width="10"/>
+<rect x="156" y="48" width="104" height="74" rx="17" fill="url(#cl)" stroke="#0e0e0e" stroke-width="10"/>
+<path d="M144 62 Q150 55 156 62" fill="none" stroke="#0e0e0e" stroke-width="8" stroke-linecap="round"/>
+<path d="M58 62 L92 62 L70 110 L56 110Z M174 62 L208 62 L186 110 L172 110Z" fill="#fff" opacity=".28"/>
+<circle cx="45" cy="60" r="2.4" fill="#d6b06a"/><circle cx="255" cy="60" r="2.4" fill="#d6b06a"/>
+<path d="M146 100 q-3 8 -8 8 M154 100 q3 8 8 8" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></svg></div>
+    <div class="product-info"><div><h3>Armação Clássica</h3><p>Estilo e versatilidade</p></div><span class="circle-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+<a class="product-card" href="#" data-wa-msg="Olá! Quero conhecer os modelos da GM Óculos." target="_blank" rel="noopener">
+    <div class="product-img" role="img" aria-label="Óculos de Sol"><svg viewBox="0 0 300 160" aria-hidden="true"><defs>
+<linearGradient id="av" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#5a4d3a"/><stop offset=".5" stop-color="#241d15"/><stop offset="1" stop-color="#0b0907"/></linearGradient>
+<linearGradient id="avg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset=".5" stop-color="#c9953f"/><stop offset="1" stop-color="#8e6320"/></linearGradient></defs><ellipse cx="150" cy="138" rx="95" ry="7" fill="#6b4f2a" opacity=".22"/>
+<path d="M42 50 L20 46 M258 50 L280 46" stroke="url(#avg)" stroke-width="5" stroke-linecap="round"/>
+<path id="avl" d="M46 54 Q46 48 56 48 H126 Q146 48 146 66 Q146 108 106 122 Q58 130 46 84 Z" fill="url(#av)" stroke="url(#avg)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M254 54 Q254 48 244 48 H174 Q154 48 154 66 Q154 108 194 122 Q242 130 254 84 Z" fill="url(#av)" stroke="url(#avg)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M44 46 H146 Q150 40 154 46 H256" fill="none" stroke="#0e0c0a" stroke-width="6" stroke-linecap="round"/>
+<path d="M146 52 Q150 58 154 52" stroke="url(#avg)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M62 60 L100 56 L72 100Z M178 60 L216 56 L188 100Z" fill="#fff" opacity=".13"/></svg></div>
+    <div class="product-info"><div><h3>Óculos de Sol</h3><p>Proteção e estilo</p></div><span class="circle-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+<a class="product-card" href="#" data-wa-msg="Olá! Quero conhecer os modelos da GM Óculos." target="_blank" rel="noopener">
+    <div class="product-img" role="img" aria-label="Armação Moderna"><svg viewBox="0 0 300 160" aria-hidden="true"><defs><linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#e9e2d6" stop-opacity=".35"/><stop offset="1" stop-color="#cfc3b0" stop-opacity=".5"/></linearGradient></defs><ellipse cx="150" cy="138" rx="95" ry="7" fill="#6b4f2a" opacity=".22"/>
+<path d="M62 66 L26 56 M238 66 L274 56" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+<circle cx="97" cy="82" r="44" fill="url(#rd)" stroke="#141414" stroke-width="7"/>
+<circle cx="203" cy="82" r="44" fill="url(#rd)" stroke="#141414" stroke-width="7"/>
+<path d="M141 76 Q150 66 159 76" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+<path d="M68 58 Q84 46 104 50 L76 100Z M174 58 Q190 46 210 50 L182 100Z" fill="#fff" opacity=".3"/></svg></div>
+    <div class="product-info"><div><h3>Armação Moderna</h3><p>Design inovador</p></div><span class="circle-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+{% endfor %}
   </div>
  </div>
 </section>
