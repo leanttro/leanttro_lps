@@ -329,6 +329,7 @@ window.addEventListener('resize',requestAssemblyUpdate);
 updateAssemblies();
 
 // ===== Brasa / chamas atrás do lanche (WebGL, só anima quando o lanche está montado e na tela) =====
+const IS_M=matchMedia('(max-width:650px)').matches||matchMedia('(pointer:coarse)').matches;
 const FIRE_FS=`precision mediump float;uniform vec2 uRes;uniform float uTime;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
@@ -364,18 +365,19 @@ void main(){
   col+=vec3(1.,.55,.12)*sp*1.1;a=max(a,clamp(sp,0.,1.));
   gl_FragColor=vec4(col*a,a);
 }`;
+const FIRE_SRC=IS_M?FIRE_FS.replace('i<5','i<3'):FIRE_FS;
 function initFire(stage){
   const cv=document.createElement('canvas');cv.className='fire';cv.setAttribute('aria-hidden','true');stage.insertBefore(cv,stage.firstChild);
   const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl){cv.remove();return null;}
   const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;};
-  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FIRE_FS));gl.linkProgram(pr);
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FIRE_SRC));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return null;}
   gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   const uR=gl.getUniformLocation(pr,'uRes'),uT=gl.getUniformLocation(pr,'uTime');
-  const o={cv,gl,uR,uT,stage,running:false};
-  o.size=()=>{const r=cv.getBoundingClientRect();const k=Math.min(devicePixelRatio||1,1.5)*.55;const w=Math.max(2,Math.round(r.width*k)),h=Math.max(2,Math.round(r.height*k));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,cv.width,cv.height);};
+  const o={cv,gl,uR,uT,stage,running:false,dirty:true};
+  o.size=()=>{const r=cv.getBoundingClientRect();const k=Math.min(devicePixelRatio||1,1.5)*(IS_M?.4:.55);const w=Math.max(2,Math.round(r.width*k)),h=Math.max(2,Math.round(r.height*k));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,cv.width,cv.height);};
   o.draw=ms=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,ms/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
   return o;
 }
@@ -390,13 +392,20 @@ function makeGrate(stage){
 }
 document.querySelectorAll('[data-assembly]').forEach(makeGrate);
 const fires=[...document.querySelectorAll('[data-assembly]')].map(initFire).filter(Boolean);
+let lastScroll=0,lastDraw=0;
+addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
+addEventListener('resize',()=>fires.forEach(f=>f.dirty=true));
 function fireLoop(ms){
-  let any=false;
-  fires.forEach(f=>{
-    const a=parseFloat(f.stage.style.getPropertyValue('--assemble')||0);
-    const r=f.stage.getBoundingClientRect();const vis=r.bottom>0&&r.top<innerHeight;
-    if(a>.6&&vis){f.size();f.draw(ms);any=true;}
-  });
+  const gap=(ms-lastScroll<180)?(IS_M?300:50):(IS_M?42:16);
+  if(ms-lastDraw>=gap){
+    lastDraw=ms;
+    fires.forEach(f=>{
+      const a=parseFloat(f.stage.style.getPropertyValue('--assemble')||0);
+      if(a<=.6)return;
+      const r=f.stage.getBoundingClientRect();
+      if(r.bottom>0&&r.top<innerHeight){if(f.dirty){f.size();f.dirty=false;}f.draw(ms);}
+    });
+  }
   requestAnimationFrame(fireLoop);
 }
 if(fires.length)requestAnimationFrame(fireLoop);
