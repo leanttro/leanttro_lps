@@ -264,6 +264,14 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 #cardapio .burger-visual.reveal{opacity:1!important;transform:none!important}
 }
 /* fim v29 */
+
+/* ===== v30 MOBILE: lanche do bacon maior (largura igual ao cheese burguer) ===== */
+@media(max-width:650px){
+.second .pin{--sh:calc(100svh - var(--hh) - 255px);padding-top:60px}
+.second .burger-visual{width:min(100vw,calc(var(--sh)*0.918));margin-top:0}
+.second .ingredients{margin-top:4px}
+.second .ingredient img{height:42px!important;margin-bottom:4px!important}
+}
 </style></head>
 <body>
 <header class="site-header">
