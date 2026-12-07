@@ -1,0 +1,400 @@
+{% raw %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080604"><meta name="description" content="Conheça os burgers artesanais da Grill Burguer.">
+<title>Grill Burguer | Sabor incomparável</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080604;--orange:#ff5a08;--white:#fff;--green:#00c72f;--muted:#d7d0ca;--line:rgba(255,111,24,.65)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'Barlow Condensed',Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 14%,rgba(111,43,13,.27),transparent 35%),radial-gradient(ellipse at 5% 55%,rgba(255,72,0,.18),transparent 28%),radial-gradient(ellipse at 88% 82%,rgba(255,72,0,.12),transparent 30%),linear-gradient(180deg,#050403,#100804 55%,#050403)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(circle at 12% 22%,#ff6a16 0 1px,transparent 2px),radial-gradient(circle at 82% 38%,#ff6a16 0 1px,transparent 2px),radial-gradient(circle at 45% 78%,#ff6a16 0 1px,transparent 2px);background-size:180px 220px,240px 270px,300px 320px}
+.site-header{height:116px;max-width:1440px;margin:auto;padding:14px 5.5%;display:flex;align-items:center;justify-content:space-between;gap:28px;position:relative;z-index:5}
+.brand{display:block;width:142px;flex-shrink:0}.brand img{width:100%;display:block;mix-blend-mode:screen}
+.nav{display:flex;align-items:center;gap:clamp(24px,4vw,62px)}.nav a{color:#fff;text-decoration:none;font-size:21px;font-weight:600;transition:.2s}.nav a:hover,.nav a.active{color:#ff8a13}.nav a.active:after{content:"";display:block;height:3px;background:#ff8a13;margin-top:7px}
+.whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(100deg,#00d52c,#00a928);color:#fff;text-decoration:none;border-radius:50px;padding:14px 25px;font-size:19px;font-weight:800;box-shadow:0 0 22px #00c52d40;white-space:nowrap;transition:transform .2s,box-shadow .2s}.whatsapp:hover{transform:translateY(-3px);box-shadow:0 0 30px #00e63880}.wa-icon{width:28px;height:28px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-family:Arial;font-size:17px;font-weight:bold}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:30px}
+.product-section{position:relative;max-width:1440px;margin:0 auto;padding:12px 5.5% 0;isolation:isolate}.product-section:before{content:"";position:absolute;z-index:-1;inset:0 0 0;background:radial-gradient(ellipse at 73% 35%,rgba(114,51,20,.28),transparent 40%),radial-gradient(ellipse at 0% 72%,rgba(255,76,0,.15),transparent 25%)}
+.hero-grid{min-height:490px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:0}.hero-copy{padding:24px 0 22px;position:relative;z-index:2}.eyebrow{display:none}
+.headline{margin:0;line-height:.88;letter-spacing:-1.5px;text-transform:uppercase}.headline .top{display:block;font-family:'Anton',Impact,sans-serif;font-size:clamp(64px,7.2vw,106px);color:#fff;text-shadow:3px 4px 0 rgba(0,0,0,.5);transform:skew(-3deg)}.headline .bottom{display:block;font-family:'Permanent Marker',cursive;font-size:clamp(66px,7.2vw,106px);color:var(--orange);line-height:1.02;white-space:nowrap;text-shadow:2px 3px 0 rgba(0,0,0,.45);position:relative;width:max-content;max-width:100%}.headline .bottom:after{content:"";position:absolute;left:2%;right:4%;height:8px;bottom:-8px;background:var(--orange);border-radius:100%;transform:rotate(-4deg);clip-path:polygon(0 20%,100% 0,96% 70%,6% 100%)}
+.tagline{font-size:clamp(23px,2.4vw,33px);font-weight:700;font-style:italic;line-height:1.04;margin:38px 0 28px 5%;transform:rotate(-2deg)}.tagline span{display:block;color:var(--orange);margin-left:10px}
+.hero-copy .whatsapp{margin-left:2%;padding:17px 28px;font-size:22px}
+.burger-visual{height:500px;display:block;position:relative;min-width:0;perspective:1100px;transform-style:preserve-3d;--assemble:0}.burger-visual:before{content:"";position:absolute;inset:12% 8%;border-radius:50%;background:rgba(255,83,8,.19);filter:blur(65px);transition:opacity .2s}.assembly-layer{position:absolute;display:block;object-fit:contain;height:auto;max-height:none;mix-blend-mode:screen;filter:drop-shadow(0 16px 20px rgba(0,0,0,.72));will-change:transform;transform-style:preserve-3d;transition:filter .2s}.assembly-layer.layer-top{left:8%;top:3%;width:84%;z-index:6;--spread:-112px;--tilt:-5deg}.assembly-layer.layer-cheese{left:9%;top:31%;width:82%;z-index:4;--spread:-48px;--tilt:3deg}.assembly-layer.layer-patty{left:8%;top:49%;width:84%;z-index:3;--spread:22px;--tilt:-2deg}.assembly-layer.layer-bottom{left:10%;top:69%;width:80%;z-index:2;--spread:105px;--tilt:4deg}.assembly-layer.layer-onion{left:13%;top:27%;width:74%;z-index:5;--spread:-78px;--tilt:-3deg}.assembly-layer.layer-bacon{left:7%;top:37%;width:86%;z-index:5;--spread:-28px;--tilt:3deg}.assembly-layer{--depth:42px}.assembly-layer.layer-top{--depth:70px}.assembly-layer.layer-cheese{--depth:25px}.assembly-layer.layer-patty{--depth:48px}.assembly-layer.layer-bottom{--depth:10px}.assembly-layer.layer-onion{--depth:32px}.assembly-layer.layer-bacon{--depth:55px}.assembly-stage .assembly-layer{transform:translate3d(0,calc(var(--spread) * (1 - var(--assemble))),calc(var(--depth) * (1 - var(--assemble)))) rotateX(calc(7deg * (1 - var(--assemble)))) rotateZ(calc(var(--tilt) * (1 - var(--assemble)))) scale(calc(1 + .035 * (1 - var(--assemble))))}.assembly-stage.is-assembled:before{opacity:.32}
+.ingredients{position:relative;display:grid;grid-template-columns:repeat(var(--cols,3),1fr);margin:0 -2.5% 0;padding:8px 0 34px;background:linear-gradient(180deg,rgba(5,4,3,.08),rgba(0,0,0,.58));border-top:1px solid rgba(255,116,26,.12)}.ingredient{min-width:0;text-align:center;padding:0 16px 8px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.ingredient+.ingredient:before{content:"";position:absolute;left:0;top:12px;bottom:8px;width:1px;background:var(--line)}.ingredient img{height:105px;width:100%;max-width:220px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 5px 10px #000)}.ingredient h3{font-size:23px;line-height:1;margin:5px 0 6px;font-weight:800}.ingredient p{font-size:19px;line-height:1.08;margin:0;color:#eee;max-width:240px}
+.product-section.second{padding-top:30px;padding-bottom:40px;border-top:1px solid rgba(255,106,22,.12)}.second .hero-grid{min-height:450px}.second .burger-visual{height:470px}.second .ingredients{--cols:4;margin-top:0;padding-top:0}.second .ingredient img{height:94px}.second .ingredient h3{font-size:19px}
+.fire-line{height:22px;max-width:1440px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(255,81,0,.45),transparent);filter:blur(13px)}
+.footer{text-align:center;padding:30px 20px 42px;color:#a99b90;font-size:16px;border-top:1px solid #ffffff12}.footer strong{color:#ff6a13;letter-spacing:3px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.second .assembly-layer.layer-top{top:0}.second .assembly-layer.layer-onion{top:23%}.second .assembly-layer.layer-bacon{top:34%}.second .assembly-layer.layer-cheese{top:45%}.second .assembly-layer.layer-patty{top:58%}.second .assembly-layer.layer-bottom{top:76%}.second .assembly-layer.layer-top{--spread:-125px}.second .assembly-layer.layer-onion{--spread:-85px}.second .assembly-layer.layer-bacon{--spread:-48px}.second .assembly-layer.layer-cheese{--spread:-12px}.second .assembly-layer.layer-patty{--spread:35px}.second .assembly-layer.layer-bottom{--spread:105px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== LANCHE EM DESTAQUE: burger fixo na tela montando ao rolar ===== */
+:root{--hh:116px}
+.site-header{position:sticky;top:0;max-width:none;width:100%;padding:14px 5.5%;background:rgba(8,6,4,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.product-section{padding:0 5.5%;overflow-x:clip}.product-section.second{padding-top:0;padding-bottom:0}
+.track{position:relative;height:250vh}.second .track{height:300vh}
+.pin{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));--sh:calc(100svh - var(--hh) - 215px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hero-grid,.second .hero-grid{min-height:0;grid-template-columns:.6fr 1.4fr;align-items:center}
+.headline .top,.headline .bottom{font-size:clamp(38px,4.2vw,64px)}.headline .bottom:after{height:6px;bottom:-6px}
+.tagline{font-size:clamp(18px,1.8vw,26px);margin:26px 0 20px 3%}
+.hero-copy .whatsapp{padding:13px 22px;font-size:19px}
+.burger-visual,.second .burger-visual{height:auto;width:calc(var(--sh)*1.05);aspect-ratio:1.05/1;justify-self:center;perspective:1000px}
+.second .burger-visual{width:calc(var(--sh)*.82);aspect-ratio:.82/1}
+.burger-visual:before{opacity:calc(.3 + .7*var(--assemble));filter:blur(70px);background:rgba(255,83,8,.24)}.assembly-stage.is-assembled:before{opacity:1}
+.assembly-layer.layer-top{--spread:-80px;--tilt:-7deg;--depth:100px}.assembly-layer.layer-cheese{--spread:-40px;--tilt:5deg;--depth:50px}.assembly-layer.layer-patty{--spread:32px;--tilt:-4deg;--depth:70px}.assembly-layer.layer-bottom{--spread:70px;--tilt:5deg;--depth:14px}
+.second .assembly-layer.layer-top{--spread:-95px}.second .assembly-layer.layer-onion{--spread:-65px}.second .assembly-layer.layer-bacon{--spread:-35px}.second .assembly-layer.layer-cheese{--spread:-8px}.second .assembly-layer.layer-patty{--spread:34px}.second .assembly-layer.layer-bottom{--spread:68px}
+.assembly-stage .assembly-layer{transition:filter .2s;transform:translate3d(0,calc(var(--spread)*var(--u,1)*(1 - var(--assemble))),calc(var(--depth)*var(--u,1)*(1 - var(--assemble)))) rotateX(calc(20deg*(1 - var(--assemble)))) rotateZ(calc(var(--tilt)*(1 - var(--assemble)))) scale(calc(.88 + .12*var(--assemble)))}
+.ingredients,.second .ingredients{margin:0;padding:8px 0 4px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));background:linear-gradient(180deg,transparent,rgba(0,0,0,.5))}
+.ingredient,.second .ingredient{padding:0 8px 4px}
+.ingredient img,.second .ingredient img{height:clamp(52px,9vh,86px);clip-path:inset(0 0 14% 0);margin-bottom:-9px}
+.ingredient h3,.second .ingredient h3{font-size:clamp(15px,1.5vw,21px);margin:4px 0 0}
+@media(max-width:900px){:root{--hh:92px}.site-header{height:92px;padding:12px 4%}.brand{width:110px}.nav{gap:18px}.nav a{font-size:18px}.header-cta{font-size:16px;padding:11px 16px}}
+@media(max-width:650px){
+:root{--hh:70px}
+.site-header{height:70px;padding:8px 14px;gap:10px}.brand{width:72px}.menu-toggle{display:block;order:3;font-size:28px;padding:0}
+.header-cta{margin-left:auto;font-size:13px;padding:8px 12px;gap:6px}.header-cta .wa-icon{width:20px;height:20px;font-size:12px;border-width:1.5px}
+.nav{display:none;position:absolute;top:66px;left:14px;right:14px;background:#100a06;border:1px solid #ff6b1a55;border-radius:14px;padding:18px;flex-direction:column;gap:15px;box-shadow:0 15px 30px #000}.nav.open{display:flex}.nav a{font-size:20px}
+.product-section{padding:0 12px}
+.pin{--sh:calc(100svh - var(--hh) - 215px);gap:0;justify-content:space-between;padding-top:8px}
+.hero-grid,.second .hero-grid{display:flex;flex-direction:column;align-items:center;flex:1 1 auto;justify-content:center}
+.hero-copy{padding:0;text-align:center}.tagline,.hero-copy .whatsapp{display:none}
+.headline{display:flex;gap:2.4vw;justify-content:center;align-items:baseline;white-space:nowrap}
+.headline .top,.headline .bottom,.second .headline .top,.second .headline .bottom{font-size:8vw;width:auto;margin:0;display:inline-block}.headline .bottom:after{height:4px;bottom:-5px}
+.burger-visual{width:min(100vw,calc(var(--sh)*1.05));margin:4vw 0 4vw}
+.second .burger-visual{width:min(96vw,calc(var(--sh)*.82))}
+.ingredients,.second .ingredients{padding:6px 0 8px}.ingredient,.second .ingredient{padding:0 3px 2px}
+.ingredient img,.second .ingredient img{height:13vw;max-height:64px;margin-bottom:-6px}
+.ingredient h3,.second .ingredient h3{font-size:3.5vw;line-height:1.02}.second .ingredient h3{font-size:2.9vw}
+.second .ingredient img{height:10.5vw}
+.ingredient+.ingredient:before{top:6px;bottom:6px}
+}
+
+/* header: só logo, centralizado, rola junto com a página */
+.site-header,.site-header{position:relative;top:auto;justify-content:center;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 5.5%}
+.brand{width:130px}
+.pin{top:0;height:100vh;height:100svh}
+@media(max-width:650px){.site-header{height:76px;padding:8px 14px}.brand{width:84px}.pin{padding-top:0}}
+
+/* logo sobreposto no topo (rola junto, não fixa) para o lanche ocupar a tela desde o início */
+.site-header{position:absolute!important;left:0;right:0;top:0;z-index:5;height:auto}
+.pin{padding-top:100px}
+@media(max-width:650px){.site-header{height:auto;padding:8px 14px}.pin{padding-top:76px}}
+.second .assembly-layer.layer-top{top:3.5%}
+
+/* ===== MONTAGEM FINAL: camadas encostadas/sobrepostas, lanche compacto ===== */
+/* Cheese Burguer (pão de cima 4% menor) */
+.assembly-layer.layer-top{top:8%;left:9.7%;width:80.6%}
+.assembly-layer.layer-cheese{top:31.7%;left:9%;width:82%}
+.assembly-layer.layer-patty{top:44.3%;left:8%;width:84%}
+.assembly-layer.layer-bottom{top:67.5%;left:10%;width:80%}
+/* Cheese Bacon */
+.second .assembly-layer.layer-top{top:7%;left:8%;width:84%;z-index:8}
+.second .assembly-layer.layer-onion{top:27.1%;left:13%;width:74%;z-index:7}
+.second .assembly-layer.layer-bacon{top:36.2%;left:7%;width:86%;z-index:6}
+.second .assembly-layer.layer-cheese{top:48.1%;left:9%;width:82%;z-index:5}
+.second .assembly-layer.layer-patty{top:57.9%;left:8%;width:84%;z-index:3}
+.second .assembly-layer.layer-bottom{top:73.2%;left:10%;width:80%;z-index:2}
+
+/* sem blend nas camadas: acaba com a "sombra" clara no queijo */
+.assembly-layer{mix-blend-mode:normal!important}
+/* brasa / chamas atrás do lanche montado */
+.burger-visual{isolation:isolate}
+.fire{position:absolute;left:-40%;width:180%;top:-22%;height:138%;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:calc(clamp(0,calc((var(--assemble,0) - .6)*2.5),1)*.68);-webkit-mask-image:radial-gradient(ellipse 47% 46% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 47% 46% at 50% 50%,#000 45%,transparent 100%)}
+.second .fire{top:-16%;height:128%}
+@media(prefers-reduced-motion:reduce){.fire{display:none}}
+
+/* grelha simples embaixo do lanche (assado na brasa) */
+.grate-wrap{position:absolute;left:-14%;width:128%;height:44%;top:calc(var(--gy,90%) - 22%);z-index:1;perspective:520px;pointer-events:none;opacity:clamp(0,calc((var(--assemble,0) - .6)*2.5),1);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.second .grate-wrap{--gy:88%}
+.grate{width:100%;height:100%;transform:rotateX(66deg);transform-origin:50% 50%;filter:drop-shadow(0 0 7px rgba(255,92,10,.75)) drop-shadow(0 6px 6px rgba(0,0,0,.8))}
+.grate svg{width:100%;height:100%;display:block}
+
+/* ===== AJUSTES DESKTOP (v8): logo à esquerda, 1º lanche mais alto, nomes maiores ===== */
+@media(min-width:651px){
+.site-header{justify-content:flex-start!important}
+.hero-grid,.second .hero-grid{grid-template-columns:.72fr 1.28fr}
+.headline .top,.headline .bottom{font-size:clamp(52px,6.2vw,98px)}
+.headline .bottom:after{height:8px;bottom:-8px}
+#cardapio .burger-visual{top:-5svh}
+}
+
+/* ===== AJUSTES MOBILE (v9): logo mais baixo, títulos mais altos ===== */
+@media(max-width:650px){
+.site-header{padding-top:22px!important}
+.hero-copy{top:-15vw}
+}
+
+/* ===== INGREDIENTES (v10): mesmas imagens da animação, sem corte ===== */
+.ingredient img,.second .ingredient img{clip-path:none!important;mix-blend-mode:normal!important;margin-bottom:6px!important}
+.ingredient h3{position:relative;z-index:1}
+
+/* ===== v12: BURGUER / BACON na mesma fonte do CHEESE, em laranja ===== */
+.headline .bottom{font-family:'Anton',Impact,sans-serif;transform:skew(-3deg);line-height:.95;text-shadow:3px 4px 0 rgba(0,0,0,.5)}
+
+/* ===== v13 MOBILE: ingredientes em 2 colunas, linha ímpar centralizada ===== */
+@media(max-width:650px){
+.ingredients,.second .ingredients{display:flex;flex-wrap:wrap;justify-content:center;row-gap:6px;padding:6px 0 8px}
+.ingredient,.second .ingredient{width:50%;padding:0 6px 2px}
+.ingredient:nth-child(odd):before,.second .ingredient:nth-child(odd):before{display:none}
+.ingredient img,.second .ingredient img{height:15vw;max-height:70px;max-width:none;width:100%}
+.ingredient h3,.second .ingredient h3{font-size:3.8vw}
+#cardapio .pin{--sh:calc(100svh - var(--hh) - 300px)}
+.second .pin{--sh:calc(100svh - var(--hh) - 390px)}
+}
+
+/* ===== v14: títulos maiores e mais espaçados ===== */
+@media(min-width:651px){
+.headline .top,.headline .bottom{font-size:clamp(58px,6.9vw,110px)}
+.headline .bottom{margin-top:.16em}
+.headline .bottom:after{bottom:-10px}
+}
+@media(max-width:650px){
+.headline{gap:3.4vw}
+.headline .top,.headline .bottom,.second .headline .top,.second .headline .bottom{font-size:9vw}
+}
+
+/* ===== MOBILE (v15 + v19): nome do lanche entre o lanche e os ingredientes, centralizado no espaço preto ===== */
+@media(max-width:650px){
+.burger-visual,.second .burger-visual{order:1;margin:2vw 0 0}
+.hero-copy{order:2;top:0;margin:0 0 2vw}
+.headline{margin-top:-2vw}
+}
+@media(max-width:650px){
+.hero-grid,.second .hero-grid{justify-content:flex-start;width:100%}
+.hero-grid:before{content:"";flex:1 1 0;order:0}
+.hero-copy{top:2.5vw;margin:0;flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%}
+.headline{margin-top:0}
+}
+
+/* ===== v21: CHEESE BACON maior (proporção parecida com o Cheese Burguer) + espaçamento uniforme entre as camadas ===== */
+.second .burger-visual{width:calc(var(--sh)*0.918);aspect-ratio:0.918/1}
+.second .assembly-layer.layer-top{top:7.0%}
+.second .assembly-layer.layer-onion{top:27.7%}
+.second .assembly-layer.layer-bacon{top:37.1%}
+.second .assembly-layer.layer-cheese{top:49.3%}
+.second .assembly-layer.layer-patty{top:59.4%}
+.second .assembly-layer.layer-bottom{top:75.2%}
+.second .assembly-layer.layer-top{--spread:-72.1px}
+.second .assembly-layer.layer-onion{--spread:-69.4px}
+.second .assembly-layer.layer-bacon{--spread:-51.4px}
+.second .assembly-layer.layer-cheese{--spread:-36.9px}
+.second .assembly-layer.layer-patty{--spread:13.1px}
+.second .assembly-layer.layer-bottom{--spread:50.8px}
+@media(min-width:651px){
+#sobre .burger-visual{top:-6.5svh}
+}
+@media(max-width:650px){
+.second .burger-visual{width:min(96vw,calc(var(--sh)*0.918))}
+.second .pin{--sh:calc(100svh - var(--hh) - 345px)}
+.second .ingredient{width:33.333%}
+.second .ingredient:before{display:none}
+.second .ingredient:nth-child(2):before,.second .ingredient:nth-child(3):before,.second .ingredient:nth-child(5):before{display:block}
+.second .ingredient h3{font-size:3.2vw}
+}
+
+/* ===== v22: ingredientes entram UM DE CADA VEZ depois que o lanche monta e a chama aparece ===== */
+.js-ing .ingredient{opacity:0;transform:translateY(22px) scale(.9);transition:opacity .25s ease,transform .25s ease;transition-delay:0s}
+.js-ing .ing-in .ingredient{opacity:1;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.9,.25,1.15);transition-delay:calc(.35s + var(--i,0)*.4s)}
+.ingredient:nth-child(1){--i:0}.ingredient:nth-child(2){--i:1}.ingredient:nth-child(3){--i:2}.ingredient:nth-child(4){--i:3}.ingredient:nth-child(5){--i:4}
+@media(prefers-reduced-motion:reduce){.js-ing .ingredient,.js-ing .ing-in .ingredient{opacity:1;transform:none;transition:none}}
+/* v24 base */
+@media(min-width:651px){.second .burger-visual{width:calc(var(--sh)*0.918*1.08)}}
+/* ===== v24: Cheese Bacon maior + camadas afastadas (efeito exploded) ===== */
+.second .assembly-stage .assembly-layer{transform:translate3d(0,calc(var(--spread)*var(--u,1)*(1 - var(--assemble))),calc(var(--depth)*var(--u,1)*(1 - var(--assemble)))) rotateX(calc(20deg*(1 - var(--assemble)))) rotateZ(calc(var(--tilt)*(1 - var(--assemble)))) scale(calc(0.74 + 0.26*var(--assemble)))}
+.second .assembly-layer.layer-top{--spread:-70.8px}
+.second .assembly-layer.layer-onion{--spread:-68.5px}
+.second .assembly-layer.layer-bacon{--spread:-35.9px}
+.second .assembly-layer.layer-cheese{--spread:-18.3px}
+.second .assembly-layer.layer-patty{--spread:24.6px}
+.second .assembly-layer.layer-bottom{--spread:59.7px}
+/* fim v24 */
+
+/* ===== v25 MOBILE: título sobre o lanche (só aparece com o lanche fechado + fogo) e ingredientes mais para cima ===== */
+@media(max-width:650px){
+.pin{justify-content:flex-start!important}
+.hero-grid,.second .hero-grid{position:relative;flex:0 0 auto!important;justify-content:flex-start}
+.hero-grid:before{flex:none!important;height:60px}
+.hero-copy,.second .hero-copy{position:absolute!important;left:0;right:0;top:54px!important;margin:0!important;width:100%;flex:none!important;display:block;z-index:6;pointer-events:none}
+.hero-copy.reveal{opacity:0!important;transition:opacity .55s ease,transform .8s ease!important}
+.product-section.ing-in .hero-copy.reveal{opacity:1!important}
+.headline{margin-top:0!important}
+.ingredients,.second .ingredients{margin-top:4px}
+}
+/* fim v25 */
+
+/* v26: título maior e mais alto, ancorado no topo do pão (não encosta no lanche em nenhuma altura de tela) */
+@media(max-width:650px){
+.headline .top,.headline .bottom,.second .headline .top,.second .headline .bottom{font-size:13vw!important}
+.headline{gap:3vw!important}
+#cardapio .hero-copy{top:calc(68px + .08*min(95.24vw,var(--sh)) - 13vw - 54px)!important}
+#sobre .hero-copy{top:calc(68px + .07*min(104.6vw,var(--sh)) - 13vw - 54px)!important}
+}
+/* fim v26 */
+
+/* v28 MOBILE: ingredientes um pouco mais para baixo */
+@media(max-width:650px){
+.ingredients,.second .ingredients{margin-top:22px!important}
+}
+/* fim v28 */
+
+/* ===== v29 MOBILE: tela de abertura (logo + frase) com só um pedaço do pão aparecendo embaixo ===== */
+.m-intro{display:none}
+@media(max-width:650px){
+.site-header .brand{width:132px}
+.m-intro{display:flex;position:relative;z-index:2;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:calc(100svh - 170px);min-height:380px;padding:150px 20px 8px;overflow:visible}
+.m-intro .mi-title{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:11.5vw;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;color:#fff;text-shadow:3px 4px 0 rgba(0,0,0,.5);margin:0}
+.m-intro .mi-title span{display:block}
+.m-intro .mi-title .o{color:#ff5a0a;display:inline-block;transform:skew(-3deg)}
+.m-intro .mi-sub{margin:12px 0 0;font-size:3.9vw;font-weight:600;color:#ffffffb8;letter-spacing:.02em}
+.m-intro .mi-arrow{margin-top:18px;width:18px;height:18px;border-right:3px solid #ff7a1a;border-bottom:3px solid #ff7a1a;transform:rotate(45deg);animation:miBounce 1.6s ease-in-out infinite}
+@keyframes miBounce{0%,100%{transform:translateY(0) rotate(45deg);opacity:.5}50%{transform:translateY(9px) rotate(45deg);opacity:1}}
+#cardapio .burger-visual.reveal{opacity:1!important;transform:none!important}
+}
+/* fim v29 */
+</style></head>
+<body>
+<header class="site-header">
+ <a class="brand" href="#inicio" aria-label="Grill Burguer"><img src="https://directus.leanttro.com/assets/ID_GRILL_LOGO?width=300&quality=80&format=webp" alt="Grill Burguer"></a>
+</header>
+<main id="inicio">
+<section class="m-intro" aria-label="Role para montar o lanche"><h2 class="mi-title"><span>Role para montar</span><span class="o">o seu lanche</span></h2><p class="mi-sub">Camada por camada, na brasa</p><span class="mi-arrow" aria-hidden="true"></span></section>
+<section class="product-section" id="cardapio"><div class="track"><div class="pin">
+ <div class="hero-grid">
+  <div class="hero-copy reveal"><h1 class="headline"><span class="top">CHEESE</span><span class="bottom">BURGUER</span></h1></div>
+  <div class="burger-visual assembly-stage reveal" data-assembly="classic" role="img" aria-label="Cheese Burguer: ingredientes separados se encaixam conforme você rola a página"><img class="assembly-layer layer-top" src="https://directus.leanttro.com/assets/ID_GRILL_TOP?width=700&quality=80&format=webp" alt="Pão brioche superior" draggable="false"><img class="assembly-layer layer-cheese" src="https://directus.leanttro.com/assets/ID_GRILL_CHEESE?width=700&quality=80&format=webp" alt="Queijo americano derretido" draggable="false"><img class="assembly-layer layer-patty" src="https://directus.leanttro.com/assets/ID_GRILL_PATTY_CLASSIC?width=700&quality=80&format=webp" alt="Blend Angus 180g" draggable="false"><img class="assembly-layer layer-bottom" src="https://directus.leanttro.com/assets/ID_GRILL_BOTTOM_CLASSIC?width=700&quality=80&format=webp" alt="Pão brioche inferior" draggable="false"></div>
+ </div>
+ <div class="ingredients reveal" style="--cols:3">
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_TOP?width=300&quality=80&format=webp" alt="Pão brioche" loading="lazy" decoding="async"><h3>Pão Brioche</h3></article>
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_PATTY_CLASSIC?width=300&quality=80&format=webp" alt="Blend Angus" loading="lazy" decoding="async"><h3>Blend Angus 180g</h3></article>
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_CHEESE?width=300&quality=80&format=webp" alt="Queijo americano" loading="lazy" decoding="async"><h3>Queijo Americano</h3></article>
+ </div>
+</div></div></section>
+<div class="fire-line"></div>
+<section class="product-section second" id="sobre"><div class="track"><div class="pin">
+ <div class="hero-grid">
+  <div class="hero-copy reveal"><h2 class="headline"><span class="top">CHEESE</span><span class="bottom">BACON</span></h2></div>
+  <div class="burger-visual assembly-stage reveal" data-assembly="bacon" role="img" aria-label="Cheese Bacon: ingredientes separados se encaixam conforme você rola a página"><img loading="lazy" decoding="async" class="assembly-layer layer-top" src="https://directus.leanttro.com/assets/ID_GRILL_TOP?width=700&quality=80&format=webp" alt="Pão brioche superior" draggable="false"><img loading="lazy" decoding="async" class="assembly-layer layer-onion" src="https://directus.leanttro.com/assets/ID_GRILL_ONION?width=600&quality=80&format=webp" alt="Cebola caramelizada" draggable="false"><img loading="lazy" decoding="async" class="assembly-layer layer-bacon" src="https://directus.leanttro.com/assets/ID_GRILL_BACON?width=800&quality=80&format=webp" alt="Finas de bacon crocante" draggable="false"><img loading="lazy" decoding="async" class="assembly-layer layer-cheese" src="https://directus.leanttro.com/assets/ID_GRILL_CHEESE?width=700&quality=80&format=webp" alt="Queijo americano derretido" draggable="false"><img loading="lazy" decoding="async" class="assembly-layer layer-patty" src="https://directus.leanttro.com/assets/ID_GRILL_PATTY_BACON?width=700&quality=80&format=webp" alt="Blend Angus 180g" draggable="false"><img loading="lazy" decoding="async" class="assembly-layer layer-bottom" src="https://directus.leanttro.com/assets/ID_GRILL_BOTTOM_BACON?width=700&quality=80&format=webp" alt="Pão brioche inferior" draggable="false"></div>
+ </div>
+ <div class="ingredients reveal" style="--cols:5">
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_TOP?width=300&quality=80&format=webp" alt="Pão brioche" loading="lazy" decoding="async"><h3>Pão Brioche</h3></article>
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_ONION?width=300&quality=80&format=webp" alt="Cebola caramelizada" loading="lazy" decoding="async"><h3>Cebola Caramelizada</h3></article>
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_BACON?width=300&quality=80&format=webp" alt="Bacon crocante" loading="lazy" decoding="async"><h3>Bacon Crocante</h3></article>
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_PATTY_BACON?width=300&quality=80&format=webp" alt="Blend Angus" loading="lazy" decoding="async"><h3>Blend Angus 180g</h3></article>
+  <article class="ingredient"><img src="https://directus.leanttro.com/assets/ID_GRILL_CHEESE?width=300&quality=80&format=webp" alt="Queijo americano" loading="lazy" decoding="async"><h3>Queijo Americano</h3></article>
+ </div>
+</div></div></section>
+</main>
+<footer class="footer" id="contato"><strong>GRILL BURGUER</strong><div>O sabor que acende sua fome.</div></footer>
+<script>
+document.documentElement.classList.add('js-ing');
+
+// Burger fixo na tela: monta conforme rola dentro da "pista" de cada lanche.
+const blocks=[...document.querySelectorAll('.product-section')].map(sec=>({track:sec.querySelector('.track'),pin:sec.querySelector('.pin'),stage:sec.querySelector('[data-assembly]')}));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let assemblyTick=false;
+function updateAssemblies(){
+  const vh=window.innerHeight||800, hh=0;
+  blocks.forEach(o=>{
+    if(!o.stage)return;
+    const r=o.track.getBoundingClientRect();
+    const total=o.track.offsetHeight-o.pin.offsetHeight;
+    const lead=0;
+    const raw=(lead-(r.top-hh))/(lead+total*.5);
+    const p=Math.max(0,Math.min(1,raw));
+    o.stage.style.setProperty('--assemble',ease(p).toFixed(3));
+    o.stage.style.setProperty('--u',(o.stage.offsetHeight/500).toFixed(3));
+    o.stage.classList.toggle('is-assembled',p>.97);
+    const secEl=o.track.closest('.product-section');
+    if(p>.97)secEl.classList.add('ing-in');else if(p<.9)secEl.classList.remove('ing-in');
+  });
+  assemblyTick=false;
+}
+function requestAssemblyUpdate(){if(!assemblyTick){requestAnimationFrame(updateAssemblies);assemblyTick=true;}}
+window.addEventListener('scroll',requestAssemblyUpdate,{passive:true});
+window.addEventListener('resize',requestAssemblyUpdate);
+updateAssemblies();
+
+// ===== Brasa / chamas atrás do lanche (WebGL, só anima quando o lanche está montado e na tela) =====
+const FIRE_FS=`precision mediump float;uniform vec2 uRes;uniform float uTime;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float sparks(vec2 uv,float t,float sc,float sp,float seed){vec2 g=uv*sc;g.y-=t*sp;vec2 id=floor(g);vec2 f=fract(g)-.5;float r=hash(id+seed);vec2 off=(vec2(hash(id+3.1+seed),hash(id+7.7+seed))-.5)*.5;off.x+=sin(t*1.6+r*6.28)*.18;float d=length(f-off);return step(.8,r)*smoothstep(.075,.0,d)*(.55+.45*sin(t*7.+r*30.));}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;float t=uTime;
+  vec2 p=vec2((uv.x-.5)*asp,uv.y);
+  // línguas de fogo altas e finas: x esticado, y subindo com o tempo
+  vec2 q=vec2(p.x*4.2,p.y*1.9-t*1.05);
+  float w=fbm(q*.8+vec2(0.,t*.12));
+  q.x+=(w-.5)*1.8*smoothstep(.05,.9,uv.y);
+  float n=fbm(q);
+  float n2=fbm(q*1.9+vec2(3.1,-t*.7));
+  float dx=abs(uv.x-.5)*2.;
+  float height=.78-.46*pow(dx,1.4);
+  float yy=(uv.y-.14)/height;
+  float shape=clamp(1.-yy,0.,1.);
+  float edge=1.-smoothstep(.55,1.,dx);
+  float bf=smoothstep(.10,.30,uv.y);              // base some suave embaixo
+  float f=(shape*1.25+(n*.7+n2*.45-.55)*1.5-.08)*edge;
+  f=clamp(f,0.,1.);f=pow(f,1.35);
+  vec3 col=mix(vec3(.35,.03,.0),vec3(.95,.20,.01),smoothstep(0.,.35,f));
+  col=mix(col,vec3(1.,.50,.06),smoothstep(.3,.65,f));
+  col=mix(col,vec3(1.,.82,.30),smoothstep(.7,1.,f));
+  float a=smoothstep(.02,.32,f)*mix(.35,1.,bf);
+  // brasa no chão (base do lanche)
+  float coals=smoothstep(.20,.02,uv.y)*smoothstep(.0,.25,1.-dx)*(.35+.65*fbm(vec2(p.x*9.,t*.5)));
+  col=mix(col,vec3(.9,.25,.03),clamp(coals,0.,1.)*(1.-a));a=max(a,coals*.3);
+  // faíscas subindo
+  float h=smoothstep(1.,.12,uv.y)*edge;
+  float sp=(sparks(uv,t,14.,.55,0.)+sparks(uv+.3,t,24.,.85,5.)*.8)*h;
+  col+=vec3(1.,.55,.12)*sp*1.1;a=max(a,clamp(sp,0.,1.));
+  gl_FragColor=vec4(col*a,a);
+}`;
+function initFire(stage){
+  const cv=document.createElement('canvas');cv.className='fire';cv.setAttribute('aria-hidden','true');stage.insertBefore(cv,stage.firstChild);
+  const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl){cv.remove();return null;}
+  const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FIRE_FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return null;}
+  gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,'uRes'),uT=gl.getUniformLocation(pr,'uTime');
+  const o={cv,gl,uR,uT,stage,running:false};
+  o.size=()=>{const r=cv.getBoundingClientRect();const k=Math.min(devicePixelRatio||1,1.5)*.55;const w=Math.max(2,Math.round(r.width*k)),h=Math.max(2,Math.round(r.height*k));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,cv.width,cv.height);};
+  o.draw=ms=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,ms/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
+  return o;
+}
+
+function makeGrate(stage){
+  let rods='',cross='';
+  for(let i=0;i<=18;i++){const x=10+i*(580/18);rods+=`<rect x="${x-4}" y="0" width="8" height="300" rx="3" fill="url(#rod)"/><rect x="${x-4}" y="0" width="2" height="300" fill="#ff7a1a" opacity=".45"/>`;}
+  [40,150,260].forEach(y=>{cross+=`<rect x="0" y="${y-5}" width="600" height="10" rx="4" fill="url(#rodh)"/><rect x="0" y="${y+3}" width="600" height="2" fill="#ff7a1a" opacity=".4"/>`;});
+  const w=document.createElement('div');w.className='grate-wrap';w.setAttribute('aria-hidden','true');
+  w.innerHTML=`<div class="grate"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><defs><linearGradient id="rod" x1="0" x2="1"><stop offset="0" stop-color="#15110e"/><stop offset=".45" stop-color="#4a413a"/><stop offset="1" stop-color="#0d0a08"/></linearGradient><linearGradient id="rodh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4f46"/><stop offset=".5" stop-color="#2a231e"/><stop offset="1" stop-color="#0d0a08"/></linearGradient></defs>${rods}${cross}</svg></div>`;
+  stage.insertBefore(w,stage.firstChild.nextSibling||null);
+}
+document.querySelectorAll('[data-assembly]').forEach(makeGrate);
+const fires=[...document.querySelectorAll('[data-assembly]')].map(initFire).filter(Boolean);
+function fireLoop(ms){
+  let any=false;
+  fires.forEach(f=>{
+    const a=parseFloat(f.stage.style.getPropertyValue('--assemble')||0);
+    const r=f.stage.getBoundingClientRect();const vis=r.bottom>0&&r.top<innerHeight;
+    if(a>.6&&vis){f.size();f.draw(ms);any=true;}
+  });
+  requestAnimationFrame(fireLoop);
+}
+if(fires.length)requestAnimationFrame(fireLoop);
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ingredientes usam as mesmas imagens das camadas da animação
+(function(){const map={'classic':['top','patty','cheese'],'bacon':['top','onion','bacon','patty','cheese']};
+document.querySelectorAll('.product-section').forEach(sec=>{const st=sec.querySelector('[data-assembly]');const keys=map[st.dataset.assembly];
+sec.querySelectorAll('.ingredient img').forEach((im,i)=>{const L=st.querySelector('.layer-'+keys[i]);if(L)im.src=L.src;});});})();
+</script>
+</body></html>
+{% endraw %}
