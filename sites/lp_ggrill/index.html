@@ -314,14 +314,17 @@ document.documentElement.classList.add('js-ing');
 const blocks=[...document.querySelectorAll('.product-section')].map(sec=>({track:sec.querySelector('.track'),pin:sec.querySelector('.pin'),stage:sec.querySelector('[data-assembly]')}));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let assemblyTick=false;
+// distância de rolagem usada pra montar (A) e pista = montagem + folga curta (sem rolagem 'morta' depois)
+function sizeTracks(){blocks.forEach(o=>{if(!o.stage)return;o.track.style.height='';const ph=o.pin.offsetHeight;o.A=(o.track.offsetHeight-ph)*.5;o.track.style.height=Math.round(ph+o.A+ph*.1)+'px';});}
+let lastW=innerWidth;
+sizeTracks();
 function updateAssemblies(){
   const vh=window.innerHeight||800, hh=0;
   blocks.forEach(o=>{
     if(!o.stage)return;
     const r=o.track.getBoundingClientRect();
-    const total=o.track.offsetHeight-o.pin.offsetHeight;
     const lead=0;
-    const raw=(lead-(r.top-hh))/(lead+total*.5);
+    const raw=(lead-(r.top-hh))/(lead+o.A);
     const p=Math.max(0,Math.min(1,raw));
     o.stage.style.setProperty('--assemble',ease(p).toFixed(3));
     o.stage.style.setProperty('--u',(o.stage.offsetHeight/500).toFixed(3));
@@ -333,7 +336,7 @@ function updateAssemblies(){
 }
 function requestAssemblyUpdate(){if(!assemblyTick){requestAnimationFrame(updateAssemblies);assemblyTick=true;}}
 window.addEventListener('scroll',requestAssemblyUpdate,{passive:true});
-window.addEventListener('resize',requestAssemblyUpdate);
+window.addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;sizeTracks();}requestAssemblyUpdate();});
 updateAssemblies();
 
 // ===== Brasa / chamas atrás do lanche (WebGL, só anima quando o lanche está montado e na tela) =====
@@ -404,7 +407,7 @@ let lastScroll=0,lastDraw=0;
 addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
 addEventListener('resize',()=>fires.forEach(f=>f.dirty=true));
 function fireLoop(ms){
-  const gap=(ms-lastScroll<180)?(IS_M?300:50):(IS_M?42:16);
+  const gap=(ms-lastScroll<180)?(IS_M?66:40):(IS_M?33:16);
   if(ms-lastDraw>=gap){
     lastDraw=ms;
     fires.forEach(f=>{
