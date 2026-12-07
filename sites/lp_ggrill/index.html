@@ -272,6 +272,15 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .second .ingredients{margin-top:4px}
 .second .ingredient img{height:42px!important;margin-bottom:4px!important}
 }
+
+/* ===== v31 MOBILE: tira efeitos que repintam a cada frame na rolagem (blur/drop-shadow/blend) ===== */
+@media(max-width:650px),(pointer:coarse){
+.assembly-layer{filter:none!important;transition:none!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.burger-visual:before{filter:none!important;background:radial-gradient(closest-side,rgba(255,83,8,.34),rgba(255,83,8,0) 100%)!important}
+.grate{filter:none!important}
+.fire{mix-blend-mode:normal!important}
+.ingredient img{filter:none!important}
+}
 </style></head>
 <body>
 <header class="site-header">
@@ -414,7 +423,7 @@ function fireLoop(ms){
       const a=parseFloat(f.stage.style.getPropertyValue('--assemble')||0);
       if(a<=.6)return;
       const r=f.stage.getBoundingClientRect();
-      if(r.bottom>0&&r.top<innerHeight){if(f.dirty){f.size();f.dirty=false;}f.draw(ms);}
+      if(r.bottom>0&&r.top<innerHeight){if(IS_M&&f.drawn&&ms-lastScroll<180)return;if(f.dirty){f.size();f.dirty=false;}f.draw(ms);f.drawn=true;}
     });
   }
   requestAnimationFrame(fireLoop);
