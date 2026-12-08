@@ -368,17 +368,20 @@ document.documentElement.classList.add('js-ing');
 
 // Burger fixo na tela: monta conforme rola dentro da "pista" de cada lanche.
 const blocks=[...document.querySelectorAll('.product-section')].map(sec=>({track:sec.querySelector('.track'),pin:sec.querySelector('.pin'),stage:sec.querySelector('[data-assembly]')}));
+const MQ=matchMedia('(max-width:650px)');
+MQ.addEventListener&&MQ.addEventListener('change',()=>location.reload());
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let assemblyTick=false;
 // A primeira parte da pista monta o lanche. A segunda segura a tela e revela
 // todos os ingredientes, um por um, antes de liberar a próxima seção.
-function sizeTracks(){blocks.forEach(o=>{if(!o.stage)return;o.track.style.height='';const ph=o.pin.offsetHeight;o.A=(o.track.offsetHeight-ph)*.5;o.HOLD=Math.max(620,Math.round(ph*.85));o.track.style.height=Math.round(ph+o.A+o.HOLD)+'px';});}
+function sizeTracks(){if(MQ.matches)return;blocks.forEach(o=>{if(!o.stage)return;o.track.style.height='';const ph=o.pin.offsetHeight;o.A=(o.track.offsetHeight-ph)*.5;o.HOLD=Math.max(620,Math.round(ph*.85));o.track.style.height=Math.round(ph+o.A+o.HOLD)+'px';});}
 let lastW=innerWidth;
 sizeTracks();
 function setU(){blocks.forEach(o=>{if(o.stage)o.stage.style.setProperty('--u',(o.stage.offsetHeight/500).toFixed(3));});}
 blocks.forEach(o=>{if(!o.stage)return;o.sec=o.track.closest('.product-section');o.ings=[...o.sec.querySelectorAll('.ingredient')];o.lastA=-1;o.lastAssembled=null;o.lastIn=null;o.lastVis=[];});
 setU();addEventListener('load',()=>{sizeTracks();setU();requestAssemblyUpdate();});
 function updateAssemblies(){
+  if(MQ.matches){assemblyTick=false;return;}
   // 1) lê tudo primeiro (sem forçar layout no meio)  2) escreve depois
   const act=blocks.filter(o=>o.stage);
   const tops=act.map(o=>o.track.getBoundingClientRect().top);
@@ -406,6 +409,43 @@ function requestAssemblyUpdate(){if(!assemblyTick){requestAnimationFrame(updateA
 window.addEventListener('scroll',requestAssemblyUpdate,{passive:true});
 window.addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;sizeTracks();}requestAssemblyUpdate();});
 updateAssemblies();
+
+
+// ===== MOBILE: sem animação presa à rolagem. Um deslize = animação completa (por tempo); outro deslize = próximo lanche =====
+(function(){
+  if(!MQ.matches)return;
+  const DUR=2600, START_ING=300, STEP=550;
+  const list=blocks.filter(o=>o.stage);
+  function reset(o){cancelAnimationFrame(o.raf);o.playing=false;clearTimeout(o.safe);o.done=false;o.stage.style.setProperty('--assemble',0);o.stage.classList.remove('is-assembled');o.sec.classList.remove('ing-in');o.ings.forEach(i=>i.classList.remove('is-visible'));}
+  function play(o){
+    if(o.playing||o.done)return;o.playing=true;syncLock();const t0=performance.now();let shown=0;
+    o.safe=setTimeout(()=>{o.playing=false;o.done=true;syncLock();},DUR+START_ING+STEP*(o.ings.length+1)+1500);
+    const step=now=>{
+      const t=now-t0,p=Math.min(1,t/DUR);
+      o.stage.style.setProperty('--assemble',ease(p).toFixed(3));
+      if(p>=1){
+        if(!o.sec.classList.contains('ing-in')){o.stage.classList.add('is-assembled');o.sec.classList.add('ing-in');}
+        const n=Math.min(o.ings.length,Math.floor((t-DUR-START_ING)/STEP)+1);
+        while(shown<n){o.ings[shown].classList.add('is-visible');shown++;}
+      }
+      if(p<1||shown<o.ings.length)o.raf=requestAnimationFrame(step);else{o.playing=false;o.done=true;clearTimeout(o.safe);syncLock();}
+    };
+    o.raf=requestAnimationFrame(step);
+  }
+  // trava a rolagem enquanto a animação do lanche atual não terminar
+  const root=document.documentElement;
+  const syncLock=()=>{root.classList.toggle('m-lock',list.some(o=>o.playing));};
+  const block=e=>{if(list.some(o=>o.playing)&&e.cancelable)e.preventDefault();};
+  document.addEventListener('touchmove',block,{passive:false});
+  document.addEventListener('wheel',block,{passive:false});
+  list.forEach(reset);
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    const o=list.find(b=>b.sec===en.target);if(!o)return;
+    if(en.intersectionRatio>=.6)play(o);
+    else if(en.intersectionRatio<=.05){reset(o);syncLock();}
+  }),{threshold:[0,.05,.6]});
+  list.forEach(o=>io.observe(o.sec));
+})();
 
 // ===== Brasa / chamas atrás do lanche (WebGL, só anima quando o lanche está montado e na tela) =====
 const IS_M=matchMedia('(max-width:650px)').matches||matchMedia('(pointer:coarse)').matches;
@@ -532,5 +572,18 @@ body{overflow-x:clip}
 .pin{transform:translateZ(0);-webkit-transform:translateZ(0)}
 .ingredient{will-change:auto}
 html{scroll-behavior:auto!important;overscroll-behavior-y:none}
+}
+
+/* ===== MOBILE: sem sticky/pista de rolagem. Cada lanche é uma tela inteira; 1 deslize = 1 lanche (snap) ===== */
+@media(max-width:650px){
+html{scroll-snap-type:y mandatory;scroll-behavior:auto!important}
+.site-header,.product-section,.footer{scroll-snap-align:start}
+.product-section{scroll-snap-stop:always}
+.track,.second .track{height:auto!important}
+.pin,.second .pin{position:relative!important;top:0!important;transform:none!important}
+}
+
+@media(max-width:650px){
+html.m-lock,html.m-lock *{touch-action:none!important}
 }
 </style>
