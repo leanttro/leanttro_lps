@@ -368,6 +368,7 @@ document.documentElement.classList.add('js-ing');
 
 // Burger fixo na tela: monta conforme rola dentro da "pista" de cada lanche.
 const blocks=[...document.querySelectorAll('.product-section')].map(sec=>({track:sec.querySelector('.track'),pin:sec.querySelector('.pin'),stage:sec.querySelector('[data-assembly]')}));
+const IS_M=matchMedia('(max-width:650px)').matches||matchMedia('(pointer:coarse)').matches;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let assemblyTick=false;
 // A primeira parte da pista monta o lanche. A segunda segura a tela e revela
@@ -375,25 +376,43 @@ let assemblyTick=false;
 function sizeTracks(){blocks.forEach(o=>{if(!o.stage)return;o.track.style.height='';const ph=o.pin.offsetHeight;o.A=(o.track.offsetHeight-ph)*.5;o.HOLD=Math.max(620,Math.round(ph*.85));o.track.style.height=Math.round(ph+o.A+o.HOLD)+'px';});}
 let lastW=innerWidth;
 sizeTracks();
+function setU(){blocks.forEach(o=>{if(o.stage)o.stage.style.setProperty('--u',(o.stage.offsetHeight/500).toFixed(3));});}
+blocks.forEach(o=>{if(!o.stage)return;o.sec=o.track.closest('.product-section');o.ings=[...o.sec.querySelectorAll('.ingredient')];o.lastA=-1;o.lastAssembled=null;o.lastIn=null;o.lastVis=[];});
+setU();addEventListener('load',()=>{sizeTracks();setU();requestAssemblyUpdate();});
 function updateAssemblies(){
-  blocks.forEach(o=>{
-    if(!o.stage)return;
-    const r=o.track.getBoundingClientRect();
-    const passed=-r.top;
+  // 1) lê tudo primeiro (sem forçar layout no meio)  2) escreve depois
+  const act=blocks.filter(o=>o.stage);
+  const tops=act.map(o=>o.track.getBoundingClientRect().top);
+  act.forEach((o,k)=>{
+    const passed=-tops[k];
     const p=Math.max(0,Math.min(1,passed/o.A));
     const holdP=Math.max(0,Math.min(1,(passed-o.A)/o.HOLD));
-    o.stage.style.setProperty('--assemble',ease(p).toFixed(3));
-    o.stage.style.setProperty('--u',(o.stage.offsetHeight/500).toFixed(3));
-    o.stage.classList.toggle('is-assembled',p>.97);
-    const secEl=o.track.closest('.product-section');
-    if(p>.97)secEl.classList.add('ing-in');else if(p<.9)secEl.classList.remove('ing-in');
-    const ingredients=[...secEl.querySelectorAll('.ingredient')];
-    const count=ingredients.length;
-    ingredients.forEach((item,i)=>{
-      // O último ingrediente aparece antes do fim da pista; sobra uma margem
-      // para confirmar visualmente a montagem completa antes do próximo lanche.
+    const e=+ease(p).toFixed(3);
+    if(e!==o.lastA){
+      o.lastA=e;
+      o.stage.style.setProperty('--assemble',e);
+      // Mobile: calculate pixel transforms in JS. This avoids unsupported nested
+      // CSS multiplication and keeps every ingredient on the same scroll curve.
+      if(IS_M){
+        const u=o.stage.offsetHeight/500;
+        o.stage.querySelectorAll('.assembly-layer').forEach(layer=>{
+          const spread=parseFloat(getComputedStyle(layer).getPropertyValue('--spread'))||0;
+          const y=spread*u*(1-e);
+          const scale=.88+.12*e;
+          layer.style.setProperty('transform',`translate3d(0,${y.toFixed(2)}px,0) scale(${scale.toFixed(4)})`,'important');
+        });
+      }
+    }
+    const asm=p>.97;
+    if(asm!==o.lastAssembled){o.lastAssembled=asm;o.stage.classList.toggle('is-assembled',asm);}
+    let inn=o.lastIn;
+    if(p>.97)inn=true;else if(p<.9)inn=false;
+    if(inn!==o.lastIn){o.lastIn=inn;o.sec.classList.toggle('ing-in',!!inn);}
+    const count=o.ings.length;
+    o.ings.forEach((item,i)=>{
       const threshold=count<=1?0.08:(i/(count-1))*.78+.08;
-      item.classList.toggle('is-visible',p>.97 && holdP>=threshold);
+      const v=asm&&holdP>=threshold;
+      if(v!==o.lastVis[i]){o.lastVis[i]=v;item.classList.toggle('is-visible',v);}
     });
   });
   assemblyTick=false;
@@ -404,7 +423,6 @@ window.addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;si
 updateAssemblies();
 
 // ===== Brasa / chamas atrás do lanche (WebGL, só anima quando o lanche está montado e na tela) =====
-const IS_M=matchMedia('(max-width:650px)').matches||matchMedia('(pointer:coarse)').matches;
 const FIRE_FS=`precision mediump float;uniform vec2 uRes;uniform float uTime;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
@@ -465,8 +483,8 @@ function makeGrate(stage){
   w.innerHTML=`<div class="grate"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><defs><linearGradient id="rod" x1="0" x2="1"><stop offset="0" stop-color="#15110e"/><stop offset=".45" stop-color="#4a413a"/><stop offset="1" stop-color="#0d0a08"/></linearGradient><linearGradient id="rodh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4f46"/><stop offset=".5" stop-color="#2a231e"/><stop offset="1" stop-color="#0d0a08"/></linearGradient></defs>${rods}${cross}</svg></div>`;
   stage.insertBefore(w,stage.firstChild.nextSibling||null);
 }
-document.querySelectorAll('[data-assembly]').forEach(makeGrate);
-const fires=[...document.querySelectorAll('[data-assembly]')].map(initFire).filter(Boolean);
+if(!IS_M)document.querySelectorAll('[data-assembly]').forEach(makeGrate);
+const fires=IS_M?[]:[...document.querySelectorAll('[data-assembly]')].map(initFire).filter(Boolean);
 let lastScroll=0,lastDraw=0;
 addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
 addEventListener('resize',()=>fires.forEach(f=>f.dirty=true));
@@ -513,5 +531,35 @@ sec.querySelectorAll('.ingredient img').forEach((im,i)=>{const L=st.querySelecto
 /* MOBILE: títulos CHEESE SALADA e CHEESE GRILL mais altos, no meio do espaço preto acima do pão */
 @media(max-width:650px){
 .product-section.salad .hero-copy,.product-section.grill .hero-copy{top:4px!important}
+}
+
+/* ===== MOBILE ESTÁVEL: reduz repintura e evita saltos de composição ===== */
+@media(max-width:650px),(pointer:coarse){
+  html,body{overflow-x:hidden}
+  html{scroll-behavior:auto!important}
+  .burger-visual,.second .burger-visual{
+    perspective:none!important;
+    transform:none!important;
+    transform-style:flat!important;
+    -webkit-transform-style:flat!important;
+  }
+  .assembly-layer{
+    filter:none!important;
+    transition:none!important;
+    transform-style:flat!important;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    will-change:transform;
+  }
+  .pin{
+    contain:none!important;
+    transform:none!important;
+    -webkit-transform:none!important;
+    height:100svh!important;
+  }
+  .hero-grid,.burger-visual{contain:none!important}
+  .fire,.grate-wrap{display:none!important}
+  .ingredient{will-change:auto!important}
+  .ingredient img{filter:none!important}
 }
 </style>
