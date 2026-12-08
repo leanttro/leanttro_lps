@@ -368,7 +368,6 @@ document.documentElement.classList.add('js-ing');
 
 // Burger fixo na tela: monta conforme rola dentro da "pista" de cada lanche.
 const blocks=[...document.querySelectorAll('.product-section')].map(sec=>({track:sec.querySelector('.track'),pin:sec.querySelector('.pin'),stage:sec.querySelector('[data-assembly]')}));
-const IS_M=matchMedia('(max-width:650px)').matches||matchMedia('(pointer:coarse)').matches;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let assemblyTick=false;
 // A primeira parte da pista monta o lanche. A segunda segura a tela e revela
@@ -388,21 +387,7 @@ function updateAssemblies(){
     const p=Math.max(0,Math.min(1,passed/o.A));
     const holdP=Math.max(0,Math.min(1,(passed-o.A)/o.HOLD));
     const e=+ease(p).toFixed(3);
-    if(e!==o.lastA){
-      o.lastA=e;
-      o.stage.style.setProperty('--assemble',e);
-      // Mobile: calculate pixel transforms in JS. This avoids unsupported nested
-      // CSS multiplication and keeps every ingredient on the same scroll curve.
-      if(IS_M){
-        const u=o.stage.offsetHeight/500;
-        o.stage.querySelectorAll('.assembly-layer').forEach(layer=>{
-          const spread=parseFloat(getComputedStyle(layer).getPropertyValue('--spread'))||0;
-          const y=spread*u*(1-e);
-          const scale=.88+.12*e;
-          layer.style.setProperty('transform',`translate3d(0,${y.toFixed(2)}px,0) scale(${scale.toFixed(4)})`,'important');
-        });
-      }
-    }
+    if(e!==o.lastA){o.lastA=e;o.stage.style.setProperty('--assemble',e);}
     const asm=p>.97;
     if(asm!==o.lastAssembled){o.lastAssembled=asm;o.stage.classList.toggle('is-assembled',asm);}
     let inn=o.lastIn;
@@ -423,6 +408,7 @@ window.addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;si
 updateAssemblies();
 
 // ===== Brasa / chamas atrás do lanche (WebGL, só anima quando o lanche está montado e na tela) =====
+const IS_M=matchMedia('(max-width:650px)').matches||matchMedia('(pointer:coarse)').matches;
 const FIRE_FS=`precision mediump float;uniform vec2 uRes;uniform float uTime;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
@@ -483,8 +469,8 @@ function makeGrate(stage){
   w.innerHTML=`<div class="grate"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><defs><linearGradient id="rod" x1="0" x2="1"><stop offset="0" stop-color="#15110e"/><stop offset=".45" stop-color="#4a413a"/><stop offset="1" stop-color="#0d0a08"/></linearGradient><linearGradient id="rodh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4f46"/><stop offset=".5" stop-color="#2a231e"/><stop offset="1" stop-color="#0d0a08"/></linearGradient></defs>${rods}${cross}</svg></div>`;
   stage.insertBefore(w,stage.firstChild.nextSibling||null);
 }
-if(!IS_M)document.querySelectorAll('[data-assembly]').forEach(makeGrate);
-const fires=IS_M?[]:[...document.querySelectorAll('[data-assembly]')].map(initFire).filter(Boolean);
+document.querySelectorAll('[data-assembly]').forEach(makeGrate);
+const fires=[...document.querySelectorAll('[data-assembly]')].map(initFire).filter(Boolean);
 let lastScroll=0,lastDraw=0;
 addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
 addEventListener('resize',()=>fires.forEach(f=>f.dirty=true));
@@ -533,33 +519,18 @@ sec.querySelectorAll('.ingredient img').forEach((im,i)=>{const L=st.querySelecto
 .product-section.salad .hero-copy,.product-section.grill .hero-copy{top:4px!important}
 }
 
-/* ===== MOBILE ESTÁVEL: reduz repintura e evita saltos de composição ===== */
+/* ===== ANTI-TREMOR MOBILE: sem 3D/perspectiva, sem sombra pesada, camadas só com translate+scale, composição estável ===== */
 @media(max-width:650px),(pointer:coarse){
-  html,body{overflow-x:hidden}
-  html{scroll-behavior:auto!important}
-  .burger-visual,.second .burger-visual{
-    perspective:none!important;
-    transform:none!important;
-    transform-style:flat!important;
-    -webkit-transform-style:flat!important;
-  }
-  .assembly-layer{
-    filter:none!important;
-    transition:none!important;
-    transform-style:flat!important;
-    backface-visibility:hidden;
-    -webkit-backface-visibility:hidden;
-    will-change:transform;
-  }
-  .pin{
-    contain:none!important;
-    transform:none!important;
-    -webkit-transform:none!important;
-    height:100svh!important;
-  }
-  .hero-grid,.burger-visual{contain:none!important}
-  .fire,.grate-wrap{display:none!important}
-  .ingredient{will-change:auto!important}
-  .ingredient img{filter:none!important}
+html,body{overflow-x:clip}
+body{overflow-x:clip}
+.burger-visual,.second .burger-visual{perspective:none!important;transform-style:flat!important;-webkit-transform-style:flat!important}
+.assembly-layer{transform-style:flat!important;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;contain:layout paint;
+ transform:translate3d(0,calc(var(--spread)*var(--u,1)*(1 - var(--assemble))),0) scale(calc(.88 + .12*var(--assemble)))!important}
+.second .assembly-layer,.salad .assembly-layer,.grill .assembly-layer{transform:translate3d(0,calc(var(--spread)*var(--u,1)*(1 - var(--assemble))),0) scale(calc(.9 + .1*var(--assemble)))!important}
+.grate-wrap{perspective:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.pin,.hero-grid,.burger-visual{contain:layout}
+.pin{transform:translateZ(0);-webkit-transform:translateZ(0)}
+.ingredient{will-change:auto}
+html{scroll-behavior:auto!important;overscroll-behavior-y:none}
 }
 </style>
