@@ -1,6 +1,7 @@
 {% extends "sites/lp_estrela/_base.html" %}
 {% block conteudo %}{% from "sites/lp_estrela/_icones.html" import ic %}
-<section class="hero{% if tem_img('hero') %} hero--foto{% endif %}" id="inicio">{% if tem_img('hero') %}<img class="sec-bg" src="{{ img_url('hero', 1600) }}" srcset="{{ img_srcset('hero') }}" sizes="100vw" alt="" fetchpriority="high" decoding="async">{% else %}<div class="hero-scene" aria-hidden="true"><div class="hs-sweep"></div><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet">
+<style>@media(max-width:650px){.hero--foto .hero-content{padding-bottom:310px}}</style>
+<section class="hero{% if tem_img('hero') %} hero--foto{% endif %}" id="inicio">{% if tem_img('hero') %}<img class="sec-bg" src="{{ img_url('hero', 1600) }}" srcset="{{ img_srcset('hero') }}" sizes="100vw" alt="" fetchpriority="high" decoding="async">{% endif %}<div class="hero-scene" aria-hidden="true"><div class="hs-sweep"></div><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="hsWood" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#b8a07e"/><stop offset=".5" stop-color="#e8d6b6"/><stop offset="1" stop-color="#b8a07e"/>
@@ -66,7 +67,7 @@
         <path class="hs-led" style="--d:1.1" d="M456 244H574"/>
         <path class="hs-led" style="--d:1.15" d="M456 314H574"/>
       </g>
-    </svg></div>{% endif %}<div class="container"><div class="hero-content">
+    </svg></div><div class="container"><div class="hero-content">
  <h1>Sua casa.<br>Seu estilo.<br><span>Seu jeito de viver.</span></h1>
  <p>Móveis planejados que transformam ambientes em espaços mais bonitos, funcionais e feitos para você.</p>
  <a class="btn" href="{{ whatsapp_link() or '#' }}" data-wa-msg="Olá! Quero solicitar um orçamento." target="_blank" rel="noopener">{{ ic('wa','ico') }} Solicitar meu orçamento {{ ic('arrow','ico') }}</a>
