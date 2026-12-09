@@ -1,0 +1,54 @@
+{% from "sites/lp_estrela/_icones.html" import ic %}{% set _w = tenant.whatsapp %}<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061b35">
+<title>{% block titulo %}{{ meta_title|default('Estrela do Céu | Móveis Planejados') }}{% endblock %}</title>
+<meta name="description" content="{% block descricao %}{{ meta_description|default('Móveis planejados que transformam ambientes em espaços mais bonitos, funcionais e feitos para você.') }}{% endblock %}">
+<link rel="canonical" href="{{ canonical_url() }}"><link rel="icon" href="/favicon.ico">
+<meta property="og:site_name" content="{{ tenant.nome }}"><meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.titulo()|trim }}"><meta property="og:description" content="{{ self.descricao()|trim }}"><meta property="og:url" content="{{ canonical_url() }}">
+{% set _og = meta_og_image|default('') or (img_abs('og') if tem_img('og') else (img_abs('logo') if tem_img('logo') else '')) %}{% if _og %}<meta property="og:image" content="{{ _og }}"><meta name="twitter:card" content="summary_large_image">{% endif %}
+{% if not tem_img('hero') %}<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ site_static('estrela.css') }}">
+</head>
+<body data-wa="{{ tenant.whatsapp }}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffc52f"/><stop offset="1" stop-color="#d99200"/></linearGradient></defs></svg>
+{% include "sites/lp_estrela/_header.html" %}
+<main>
+{% block conteudo %}{% endblock %}
+</main>
+<footer><div class="container"><div class="footer-row">
+ <a class="brand" href="#inicio">{% include "sites/lp_estrela/_marca.html" %}</a>
+ <div class="footer-slogan">Transformando espaços. Realizando sonhos.</div>
+ <div class="social"><a href="https://www.instagram.com/moveis_estreladoceu/" target="_blank" rel="noopener" aria-label="Instagram">{{ ic('ig') }}</a><a href="#" aria-label="Facebook">{{ ic('fb') }}</a><a href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener" aria-label="WhatsApp">{{ ic('wa','ico') }}</a></div>
+ </div><div class="footer-contact" id="rodape-contato">
+ <div class="fc-info">
+  <h3>Fale com a gente</h3>
+  <p>Conte o que você precisa e retornamos pelo WhatsApp.</p>
+  <ul>
+   <li><b>WhatsApp</b><a href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener">{% if _w|length >= 12 %}({{ _w[2:4] }}) {{ _w[4:-4] }}-{{ _w[-4:] }}{% else %}Fale conosco{% endif %}</a></li>
+   <li><b>Instagram</b><a href="https://www.instagram.com/moveis_estreladoceu/" target="_blank" rel="noopener">@moveis_estreladoceu</a></li>
+  </ul>
+ </div>
+ <form class="fc-form" id="contactForm" data-lead action="/lead" method="post" novalidate>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="fc-row">
+   <label>Nome<input type="text" name="nome" required autocomplete="name" placeholder="Seu nome"></label>
+   <label>WhatsApp<input type="tel" name="telefone" required autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000"></label>
+  </div>
+  <label>E-mail<input type="email" name="email" autocomplete="email" placeholder="voce@email.com"></label>
+  <label>Ambiente
+   <select name="ambiente"><option>Cozinha</option><option>Quarto</option><option>Sala / Painel</option><option>Escritório / Comercial</option><option>Outro</option></select>
+  </label>
+  <label>Mensagem<textarea name="msg" rows="3" placeholder="Conte um pouco do seu projeto"></textarea></label>
+  <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+  <p class="fc-msg" id="fcMsg" role="status" aria-live="polite"></p>
+ </form>
+</div><div class="copyright">© <span id="year"></span> Estrela do Céu Móveis Planejados. Todos os direitos reservados.</div></div></footer>
+{% if not tem_img('hero') %}<button class="intro-skip" id="introSkip" type="button">Pular animação</button>{% endif %}
+<a class="whatsapp-float" href="{{ whatsapp_link() or '#' }}" data-wa-msg="Olá! Vim pelo site." target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">{{ ic('wa','ico') }}</a>
+<script src="{{ site_static('estrela.js') }}" defer></script>
+</body></html>
