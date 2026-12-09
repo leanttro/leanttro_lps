@@ -1,0 +1,8 @@
+{% from "sites/lp_estrela/_icones.html" import ic %}<header>
+ <div class="container nav">
+  <a class="brand" href="#inicio" aria-label="Estrela do Céu - início">{% include "sites/lp_estrela/_marca.html" %}</a>
+  <nav aria-label="Navegação principal"><a class="active" href="#inicio">Início</a><a href="#ambientes">Ambientes</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre nós</a><a href="#contato">Contato</a><a class="nav-cta" href="{{ whatsapp_link() or '#' }}" data-wa-msg="Olá! Gostaria de solicitar um orçamento." target="_blank" rel="noopener">Solicitar Orçamento</a></nav>
+  <a class="btn small" href="{{ whatsapp_link() or '#' }}" data-wa-msg="Olá! Gostaria de solicitar um orçamento." target="_blank" rel="noopener">{{ ic('wa','ico') }} Solicitar Orçamento</a>
+  <button class="mobile-menu" id="menuToggle" type="button" aria-label="Abrir menu">Menu</button>
+ </div>
+</header>
