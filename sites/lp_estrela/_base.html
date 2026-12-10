@@ -9,11 +9,11 @@
 <link rel="canonical" href="{{ canonical_url() }}">{% if tem_img('logo') %}<link rel="icon" type="image/png" href="{{ img_url('logo', 192) }}"><link rel="apple-touch-icon" href="{{ img_url('logo', 192) }}">{% else %}<link rel="icon" href="/favicon.ico">{% endif %}
 <meta property="og:site_name" content="{{ tenant.nome }}"><meta property="og:type" content="website">
 <meta property="og:title" content="{{ self.titulo()|trim }}"><meta property="og:description" content="{{ self.descricao()|trim }}"><meta property="og:url" content="{{ canonical_url() }}">
-{% set _og = meta_og_image|default('') or (img_abs('logo') if tem_img('logo') else '') %}{% if _og %}<meta property="og:image" content="{{ _og }}"><meta name="twitter:card" content="summary_large_image">{% endif %}
+{% set _og = meta_og_image|default('') or (img_abs('og') if tem_img('og') else '') or (img_abs('logo') if tem_img('logo') else '') %}{% if _og %}<meta property="og:image" content="{{ _og }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">{% endif %}
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ site_static('estrela.css') }}">
-<style>/* logo maior: desktop +100%, mobile +50% */header .brand{zoom:2}@media(min-width:651px){header .brand{position:relative;top:4px}}@media(max-width:650px){header .brand{zoom:1.5}.hero .btn{display:inline-flex;align-items:center;justify-content:center;width:auto;align-self:flex-start;gap:10px;white-space:nowrap;padding:13px 22px;font-size:15px}.hero .btn svg{width:18px;height:18px;flex:none}}</style>
+<style>/* logo maior: desktop +100%, mobile +50% */header .brand{zoom:2}@media(min-width:651px){header .brand{position:relative;top:4px}}@media(max-width:650px){header .brand{zoom:1.5}.hero .btn{display:inline-flex;align-items:center;justify-content:center;width:auto;align-self:flex-start;gap:10px;white-space:nowrap;padding:13px 22px;font-size:15px}.hero .btn svg{width:18px;height:18px;flex:none}}.wa-destaque{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(37,211,102,.35);transition:transform .2s}.wa-destaque:hover{transform:translateY(-2px)}.wa-destaque svg{width:34px;height:34px;flex:none;fill:currentColor}.wa-destaque small{display:block;font-size:12px;opacity:.9;font-weight:500}.wa-destaque strong{display:block;font-size:22px;font-weight:800;letter-spacing:.3px;line-height:1.2}</style>
 </head>
 <body data-wa="{{ tenant.whatsapp }}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffc52f"/><stop offset="1" stop-color="#d99200"/></linearGradient></defs></svg>
@@ -29,6 +29,7 @@
  <div class="fc-info">
   <h3>Fale com a gente</h3>
   <p>Conte o que você precisa e retornamos pelo WhatsApp.</p>
+  <a class="wa-destaque" href="https://wa.me/5511940812295?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener">{{ ic('wa','ico') }}<span><small>Chame agora no WhatsApp</small><strong>(11) 94081-2295</strong></span></a>
   <ul>
    <li><b>WhatsApp</b><a href="{{ whatsapp_link() or '#' }}" target="_blank" rel="noopener">{% if _w|length >= 12 %}({{ _w[2:4] }}) {{ _w[4:-4] }}-{{ _w[-4:] }}{% else %}Fale conosco{% endif %}</a></li>
    <li><b>Instagram</b><a href="https://www.instagram.com/moveis_estreladoceu/" target="_blank" rel="noopener">@moveis_estreladoceu</a></li>
@@ -50,6 +51,6 @@
  </form>
 </div><div class="copyright">© <span id="year"></span> Estrela do Céu Móveis Planejados. Todos os direitos reservados.</div></div></footer>
 <button class="intro-skip" id="introSkip" type="button">Pular animação</button>
-<a class="whatsapp-float" href="{{ whatsapp_link() or '#' }}" data-wa-msg="Olá! Vim pelo site." target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">{{ ic('wa','ico') }}</a>
+<a class="whatsapp-float" href="https://wa.me/5511940812295?text=Ol%C3%A1!%20Vim%20pelo%20site." data-wa-msg="Olá! Vim pelo site." target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">{{ ic('wa','ico') }}</a>
 <script src="{{ site_static('estrela.js') }}" defer></script>
 </body></html>
